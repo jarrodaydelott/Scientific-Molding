@@ -1,5 +1,8 @@
 import type { AppStore } from "../state/store.js";
 
+declare function showOpenFilePicker(options?: object): Promise<FileSystemFileHandle[]>;
+declare function showSaveFilePicker(options?: object): Promise<FileSystemFileHandle>;
+
 declare global {
   interface Window {
     showOpenFilePicker?: typeof showOpenFilePicker;

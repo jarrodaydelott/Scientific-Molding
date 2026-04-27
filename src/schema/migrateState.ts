@@ -72,7 +72,7 @@ export function migrateState(raw: unknown): {
     const base = createEmptyProjectFile();
     base.studies.cosmeticDoe = {
       ...emptyCosmeticDoe(),
-      inputs: legacyCosmeticJsonToInputs(raw),
+      inputs: legacyCosmeticJsonToInputs(raw as Record<string, unknown>),
     };
     return { file: normalizeAppFile(base), legacyCosmeticMerged: true };
   }
@@ -112,7 +112,7 @@ export function migrateState(raw: unknown): {
       file.summary = { ...emptySummary(), ...raw.summary } as AppProjectFile["summary"];
     }
   } else {
-    file = raw as AppProjectFile;
+    file = raw as unknown as AppProjectFile;
   }
 
   if (file.schemaVersion < CURRENT_SCHEMA_VERSION) {
