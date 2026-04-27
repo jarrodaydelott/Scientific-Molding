@@ -1,0 +1,10 @@
+node_modules/
+dist/*.js
+dist/*.js.map
+dist/*.css
+dist/__bundle_tmp__/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

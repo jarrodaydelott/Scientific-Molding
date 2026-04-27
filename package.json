@@ -1,0 +1,21 @@
+{
+  "name": "scientific-molding-workbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-single-html.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "esbuild src/main.ts --bundle --outdir=dist --entry-names=dev-bundle --watch --servedir=dist --sourcemap"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

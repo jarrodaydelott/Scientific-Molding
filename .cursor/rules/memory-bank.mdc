@@ -1,0 +1,7 @@
+---
+description: Load project memory bank before substantial changes
+alwaysApply: false
+globs: src/**/*
+---
+
+Before large edits to `src/`, read `memory-bank/systemPatterns.md` and `memory-bank/activeContext.md`.

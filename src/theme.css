@@ -1,0 +1,264 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #c9ced6;
+  --text: #1a1d23;
+  --muted: #5c6570;
+  --accent: #0b5fff;
+  --danger: #b00020;
+  --warn: #8a6d00;
+  --ok: #0d6832;
+  --radius: 6px;
+  --space: 10px;
+  --font: system-ui, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.app-topbar h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app-topbar .project-name {
+  flex: 1;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.dirty-pill {
+  font-size: 12px;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.dirty-pill[data-clean="true"] {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #e9ebef;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-tabs button {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+}
+
+.app-tabs button:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.app-tabs button[data-active="true"] {
+  background: var(--surface);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  padding: 12px 14px 24px;
+  overflow: auto;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  max-width: 920px;
+}
+
+.form-grid label {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.form-grid textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.readonly {
+  background: #f0f2f5;
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.bad {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+
+button.secondary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data th,
+table.data td {
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  text-align: left;
+}
+
+table.data tr[data-selected="true"] {
+  background: #e6f0ff;
+}
+
+.sop {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+.sop summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  font-weight: 600;
+  background: #eef1f6;
+}
+
+.sop .body {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.robust {
+  color: var(--ok);
+}
+.marginal {
+  color: var(--warn);
+}
+.fragile {
+  color: var(--danger);
+}
+
+.shift {
+  background: #fff7cc;
+}
+
+@media print {
+  .no-print,
+  .app-tabs,
+  .app-topbar .toolbar-actions {
+    display: none !important;
+  }
+  .app-main {
+    padding: 0;
+  }
+  .panel {
+    border: none;
+    break-inside: avoid;
+  }
+  body {
+    background: #fff;
+  }
+}
